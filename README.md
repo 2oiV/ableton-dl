@@ -2,9 +2,7 @@
 
 A tiny, **zero-backend** page that turns an Ableton Live version into a direct download link.
 
-```
 https://2oiv.github.io/ableton-dl/
-```
 
 Pick a version, choose an edition, and copy or open the link. No text prompt, no header, no browsing UI, no framework, no build step, no server-side code.
 
