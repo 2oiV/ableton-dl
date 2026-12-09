@@ -1,0 +1,10 @@
+{
+  "name": "ableton-builds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-backend static index of public Ableton Live installers",
+  "scripts": {
+    "refresh": "node scripts/update-builds.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate direct Ableton Live download links from any version number. Zero backend.">
+  <meta name="theme-color" content="#141218">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141218'/%3E%3Cpath d='M7 11h3v10H7zm5-4h3v18h-3zm5 5h3v13h-3zm5 3h3v10h-3z' fill='%23D0BCFF'/%3E%3C/svg%3E">
+  <title>ableton-dl</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="data/builds.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg__tone bg__tone--primary"></div>
+    <div class="bg__tone bg__tone--tertiary"></div>
+  </div>
+
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2A5 5 0 0 0 12 3.9l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.2-1.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <main class="stage">
+    <div class="brand">
+      <div class="brand__halo" aria-hidden="true"></div>
+      <h1 class="logo">ableton-dl</h1>
+    </div>
+
+    <form class="forge" id="forge" autocomplete="off">
+      <div class="forge__head">
+        <span class="forge__icon"><svg class="ico"><use href="#i-link"/></svg></span>
+        <div class="forge__titles">
+          <h2>Build a direct link</h2>
+          <p>Choose a version and edition — link generated instantly.</p>
+        </div>
+      </div>
+
+      <p class="section-label">Version</p>
+      <div class="version-grid" id="versionGrid" role="radiogroup" aria-label="Ableton Live version"></div>
+
+      <p class="section-label">Edition</p>
+      <div class="field field--select edition-field">
+        <select id="forgeEdition">
+          <option value="suite">Suite</option>
+          <option value="standard">Standard</option>
+          <option value="intro">Intro</option>
+          <option value="lite">Lite</option>
+        </select>
+        <label for="forgeEdition">Edition</label>
+        <svg class="field__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <span class="field__indicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="forge__result">
+        <p class="forge__status" id="forgeStatus" role="status" aria-live="polite"></p>
+        <div class="field field--url">
+          <input id="forgeUrl" type="text" placeholder=" " readonly spellcheck="false" aria-label="Generated download URL">
+          <label for="forgeUrl">Download URL</label>
+          <span class="field__indicator" aria-hidden="true"></span>
+        </div>
+        <div class="forge__actions">
+          <button type="button" class="btn btn--filled" id="forgeCopy" disabled><svg class="ico ico--sm"><use href="#i-copy"/></svg><span>Copy link</span></button>
+          <a class="btn btn--tonal" id="forgeOpen" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true"><svg class="ico ico--sm"><use href="#i-download"/></svg><span>Download</span></a>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="snackbar__action" id="toastAction">Dismiss</button>
+  </div>
+</body>
+</html>
