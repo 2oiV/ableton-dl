@@ -16,8 +16,12 @@
     toast: $("toast"), toastText: $("toastText"), toastAction: $("toastAction"),
   };
   const brand = document.querySelector(".brand");
+  const help = document.querySelector(".help");
+  const helpBtn = $("betaHelp");
+  const popover = $("betaPopover");
   let current = versions[0] || null;
   let toastTimer;
+  let suppressFocusOpen = false;
 
   const formatBytes = (bytes) => {
     if (!bytes || !Number.isFinite(bytes)) return "size unknown";
@@ -106,6 +110,41 @@
       el.status.className = "forge__status is-ok";
     }
   }
+
+  /* ── Beta info popover (hover, focus, click, Escape) ─────────── */
+  const showBeta = () => {
+    popover.hidden = false;
+    helpBtn.setAttribute("aria-expanded", "true");
+  };
+  const hideBeta = () => {
+    popover.hidden = true;
+    helpBtn.setAttribute("aria-expanded", "false");
+  };
+  help.addEventListener("mouseenter", showBeta);
+  help.addEventListener("mouseleave", () => {
+    if (!help.contains(document.activeElement)) hideBeta();
+  });
+  help.addEventListener("focusin", () => {
+    if (!suppressFocusOpen) showBeta();
+  });
+  help.addEventListener("focusout", (event) => {
+    if (!help.contains(event.relatedTarget)) hideBeta();
+  });
+  helpBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    popover.hidden ? showBeta() : hideBeta();
+  });
+  document.addEventListener("click", (event) => {
+    if (!help.contains(event.target)) hideBeta();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !popover.hidden) {
+      hideBeta();
+      suppressFocusOpen = true;
+      helpBtn.focus();
+      suppressFocusOpen = false;
+    }
+  });
 
   /* ── Events: one listener for ripples, one per component ─────── */
   document.addEventListener("click", (event) => {

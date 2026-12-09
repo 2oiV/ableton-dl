@@ -39,7 +39,16 @@
         </div>
       </div>
 
-      <p class="section-label">Version</p>
+      <p class="section-label">Version
+        <span class="help">
+          <button type="button" class="help__btn" id="betaHelp" aria-label="Where to get beta versions" aria-expanded="false" aria-controls="betaPopover">?</button>
+          <span class="beta-popover" id="betaPopover" role="dialog" aria-label="Where to get beta versions" hidden>
+            <strong>Beta versions</strong>
+            <span>Beta installers are not on Ableton's public CDN. Licensed Live Standard/Suite owners get them through the official beta program in Centercode.</span>
+            <span class="beta-popover__links"><a href="https://www.ableton.com/en/beta/" target="_blank" rel="noopener noreferrer">Beta program</a><a href="https://help.ableton.com/hc/en-us/articles/115001663870-Live-Beta-FAQ" target="_blank" rel="noopener noreferrer">Beta FAQ</a></span>
+          </span>
+        </span>
+      </p>
       <div class="version-grid" id="versionGrid" role="radiogroup" aria-label="Ableton Live version"></div>
 
       <p class="section-label">Edition</p>

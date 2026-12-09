@@ -88,6 +88,15 @@ option { background: var(--surface-low); color: var(--on-surface); }
 /* ══ Section labels + version buttons ═══════════════════════════ */
 .section-label { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; color: var(--on-surface-variant); font: 500 11px/16px var(--font); letter-spacing: .08em; text-transform: uppercase; }
 .section-label::after { content: ""; flex: 1; height: 1px; background: rgba(147, 143, 153, .22); }
+.help { position: relative; display: inline-flex; flex: none; }
+.help__btn { width: 16px; height: 16px; padding: 0; border: 1px solid var(--outline); border-radius: 50%; background: transparent; color: var(--on-surface-variant); font: 600 10px/14px var(--font); display: grid; place-items: center; cursor: help; }
+.help__btn:hover, .help__btn:focus-visible { color: var(--primary); border-color: var(--primary); }
+.beta-popover { position: absolute; top: calc(100% + 8px); left: -8px; z-index: 10; width: min(270px, calc(100vw - 56px)); display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid rgba(147, 143, 153, .22); border-radius: 12px; background: var(--surface-high); box-shadow: var(--elev-2); color: var(--on-surface-variant); font: 400 12px/17px var(--font); }
+.beta-popover[hidden] { display: none; }
+.beta-popover strong { color: var(--on-surface); font-weight: 600; }
+.beta-popover__links { display: flex; gap: 12px; padding-top: 2px; }
+.beta-popover a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.beta-popover a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
 .version-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .version-btn {
   position: relative; overflow: hidden;
