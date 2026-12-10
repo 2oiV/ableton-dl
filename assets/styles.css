@@ -1,3 +1,12 @@
+/* Verox — Enxyclo Studio, personal-use license (see fonts/LICENSE.txt) */
+@font-face {
+  font-family: "Verox";
+  src: url("fonts/Verox.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* ══ Material 3 tokens (only the roles this UI uses) ════════════ */
 :root {
   --primary: #d0bcff;
@@ -60,8 +69,9 @@ option { background: var(--surface-low); color: var(--on-surface); }
 .brand__halo { position: absolute; left: 50%; top: 46%; width: min(92vw, 620px); height: min(48vw, 260px); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(208, 188, 255, .22), transparent 70%); filter: blur(22px); animation: halo 7s var(--standard) infinite; pointer-events: none; }
 .logo {
   position: relative; margin: 0;
-  font: 700 clamp(3rem, 10.5vw, 5.75rem) / 1.05 var(--font);
-  letter-spacing: -.045em;
+  display: inline-flex; align-items: baseline; white-space: nowrap;
+  font: 400 clamp(2.6rem, 9vw, 4.75rem) / 1.05 "Verox", var(--font);
+  letter-spacing: -.02em;
   background: linear-gradient(95deg, var(--on-primary-container), var(--primary) 42%, var(--tertiary));
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -69,6 +79,8 @@ option { background: var(--surface-low); color: var(--on-surface); }
   animation: shift 9s var(--standard) infinite;
   transition: filter var(--long) var(--emphasized);
 }
+/* Verox has no hyphen glyph — use the UI font for the dash only. */
+.logo__dash { font: 700 .78em/1 var(--font); color: var(--primary); transform: translateY(-.04em); }
 .brand.is-armed .logo { filter: drop-shadow(0 3px 24px rgba(208, 188, 255, .5)); }
 
 /* ══ Card ═══════════════════════════════════════════════════════ */
